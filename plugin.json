@@ -1,9 +1,11 @@
 {
-  "id": "gpu-mode",
-  "name": "GPU Mode Switcher",
+  "id": "gpuMode",
+  "name": "GPU Mode",
   "description": "Lee y alterna ~/.config/niri/includes/gpu.conf junto con cardwire",
   "version": "1.0.0",
   "author": "alvaro",
   "type": "widget",
-  "component": "GpuModeWidget.qml"
+  "capabilities": ["control-center"],
+  "component": "./GpuModeWidget.qml",
+  "icon": "developer_board"
 }
