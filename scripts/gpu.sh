@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+set -euo pipefail
+
 GPU_CONF="$HOME/.config/niri/includes/gpu.conf"
 POWER_STATE="/sys/bus/pci/devices/0000:01:00.0/power_state"
 
@@ -17,17 +19,19 @@ case "${1:-status}" in
         echo "{\"mode\":\"$MODE\",\"power_state\":\"$PSTATE\"}"
         ;;
     integrated)
+        cardwire set integrated >/dev/null
+        mkdir -p "$(dirname "$GPU_CONF")"
         : > "$GPU_CONF"
-        cardwire set integrated >/dev/null 2>&1
         echo "integrated"
         ;;
     nvidia)
+        cardwire set hybrid >/dev/null
+        mkdir -p "$(dirname "$GPU_CONF")"
         cat << 'KDL' > "$GPU_CONF"
 debug {
     render-drm-device "/dev/dri/by-gpu/nvidia"
 }
 KDL
-        cardwire set hybrid >/dev/null 2>&1
         echo "nvidia"
         ;;
     toggle)
